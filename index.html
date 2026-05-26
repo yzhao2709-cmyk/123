@@ -1,0 +1,613 @@
+https://www.cancerimagingarchive.net/browse-collections/<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>骨折影像智能分析系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        danger: '#FF4D4F',
+                        warning: '#FF7D00',
+                        neutral: '#6B7280',
+                        light: '#F3F4F6',
+                        dark: '#1F2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .upload-shadow {
+                box-shadow: 0 0 0 2px rgba(22, 93, 255, 0.3);
+            }
+            .image-tool {
+                @apply w-10 h-10 flex items-center justify-center rounded-lg bg-white text-primary hover:bg-primary hover:text-white transition-all cursor-pointer;
+            }
+            .btn-primary {
+                @apply bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary/90 transition-all font-medium shadow-lg shadow-primary/20;
+            }
+            .btn-secondary {
+                @apply bg-white border border-primary text-primary px-6 py-3 rounded-lg hover:bg-primary/5 transition-all font-medium;
+            }
+            .card-hover {
+                @apply hover:shadow-xl transition-all duration-300;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-dark">
+    <!-- 顶部：姓名 + 学号 + 语言切换 -->
+    <div class="bg-primary text-white text-center py-2 text-sm">
+        <span class="kr-text hidden">이름: 조연욱 | 학번: 202217117</span>
+        <span class="cn-text">姓名: 조연욱 | 学号: 202217117</span>
+        <button id="langBtn" class="ml-4 underline">한국어</button>
+    </div>
+
+    <!-- 顶部导航 -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white">
+                    <i class="fa fa-heartbeat text-xl"></i>
+                </div>
+                <h1 class="text-[clamp(1.2rem,3vw,1.8rem)] font-bold text-dark cn-text">骨折影像智能分析系统</h1>
+                <h1 class="text-[clamp(1.2rem,3vw,1.8rem)] font-bold text-dark kr-text hidden">골절 영상 분석 시스템</h1>
+            </div>
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#" class="text-neutral hover:text-primary transition-colors cn-text">首页</a>
+                <a href="#" class="text-neutral hover:text-primary transition-colors kr-text hidden">홈</a>
+                <a href="#" class="text-neutral hover:text-primary transition-colors cn-text">使用指南</a>
+                <a href="#" class="text-neutral hover:text-primary transition-colors kr-text hidden">사용 가이드</a>
+                <a href="#" class="text-neutral hover:text-primary transition-colors cn-text">关于我们</a>
+                <a href="#" class="text-neutral hover:text-primary transition-colors kr-text hidden">회사 소개</a>
+                <button class="btn-primary flex items-center gap-2 cn-text">
+                    <i class="fa fa-user-md"></i> 专业版
+                </button>
+                <button class="btn-primary flex items-center gap-2 kr-text hidden">
+                    <i class="fa fa-user-md"></i> 전문 버전
+                </button>
+            </div>
+            <button class="md:hidden text-dark text-xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- 简介区域 -->
+        <section class="text-center mb-12 max-w-3xl mx-auto">
+            <h2 class="text-[clamp(1.5rem,4vw,2.5rem)] font-bold mb-4 text-dark cn-text">
+                智能骨折影像<span class="text-primary">分析与诊断</span>
+            </h2>
+            <h2 class="text-[clamp(1.5rem,4vw,2.5rem)] font-bold mb-4 text-dark kr-text hidden">
+                스마트 골절 영상 <span class="text-primary">분석 및 진단</span>
+            </h2>
+            <p class="text-neutral text-lg mb-8 cn-text">
+                上传骨骼X光、CT影像，AI智能分析骨折情况，自动生成专业诊断报告，支持一键分享
+            </p>
+            <p class="text-neutral text-lg mb-8 kr-text hidden">
+                엑스레이, CT 영상을 업로드하면 AI가 골절 상태를 분석하고 전문 진단 보고서를 생성합니다.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <div class="flex items-center gap-2 text-primary cn-text">
+                    <i class="fa fa-check-circle"></i> 智能检测
+                </div>
+                <div class="flex items-center gap-2 text-primary kr-text hidden">
+                    <i class="fa fa-check-circle"></i> 지능형 검사
+                </div>
+                <div class="flex items-center gap-2 text-primary cn-text">
+                    <i class="fa fa-check-circle"></i> 精准分析
+                </div>
+                <div class="flex items-center gap-2 text-primary kr-text hidden">
+                    <i class="fa fa-check-circle"></i> 정밀 분석
+                </div>
+                <div class="flex items-center gap-2 text-primary cn-text">
+                    <i class="fa fa-check-circle"></i> 专业报告
+                </div>
+                <div class="flex items-center gap-2 text-primary kr-text hidden">
+                    <i class="fa fa-check-circle"></i> 전문 보고서
+                </div>
+                <div class="flex items-center gap-2 text-primary cn-text">
+                    <i class="fa fa-check-circle"></i> 一键分享
+                </div>
+                <div class="flex items-center gap-2 text-primary kr-text hidden">
+                    <i class="fa fa-check-circle"></i> 한 번에 공유
+                </div>
+            </div>
+        </section>
+
+        <!-- 上传与分析区域 -->
+        <section class="grid md:grid-cols-3 gap-8 mb-12">
+            <!-- 左侧：上传区域 -->
+            <div class="md:col-span-2 bg-white rounded-2xl shadow-lg p-6 card-hover">
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-2 cn-text">
+                    <i class="fa fa-upload text-primary"></i> 影像上传
+                </h3>
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-2 kr-text hidden">
+                    <i class="fa fa-upload text-primary"></i> 영상 업로드
+                </h3>
+                
+                <!-- 上传区域 -->
+                <div id="dropArea" class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center mb-6 hover:border-primary transition-colors cursor-pointer">
+                    <input type="file" id="fileInput" accept="image/*" class="hidden">
+                    <div class="flex flex-col items-center">
+                        <i class="fa fa-picture-o text-5xl text-gray-400 mb-4"></i>
+                        <h4 class="text-lg font-medium mb-2 cn-text">点击或拖拽图片至此处上传</h4>
+                        <h4 class="text-lg font-medium mb-2 kr-text hidden">클릭하거나 이미지를 드래그하여 업로드</h4>
+                        <p class="text-neutral text-sm mb-4 cn-text">支持JPG、PNG、DICOM格式，最大20MB</p>
+                        <p class="text-neutral text-sm mb-4 kr-text hidden">JPG, PNG, DICOM 형식 지원, 최대 20MB</p>
+                        <button id="selectBtn" class="btn-secondary cn-text">选择影像文件</button>
+                        <button id="selectBtn" class="btn-secondary kr-text hidden">영상 파일 선택</button>
+                    </div>
+                </div>
+
+                <!-- 预览区域 -->
+                <div id="previewArea" class="hidden mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="font-medium cn-text">影像预览</h4>
+                        <h4 class="font-medium kr-text hidden">영상 미리보기</h4>
+                        <div class="flex gap-2">
+                            <button id="resetBtn" class="px-3 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 rounded-lg transition-all cn-text">
+                                <i class="fa fa-refresh mr-1"></i> 重置
+                            </button>
+                            <button id="resetBtn" class="px-3 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 rounded-lg transition-all kr-text hidden">
+                                <i class="fa fa-refresh mr-1"></i> 초기화
+                            </button>
+                            <button id="analyzeBtn" class="btn-primary flex items-center text-sm px-4 py-2 cn-text">
+                                <i class="fa fa-search mr-2"></i> 开始分析
+                            </button>
+                            <button id="analyzeBtn" class="btn-primary flex items-center text-sm px-4 py-2 kr-text hidden">
+                                <i class="fa fa-search mr-2"></i> 분석 시작
+                            </button>
+                        </div>
+                    </div>
+                    <div class="relative border rounded-xl overflow-hidden bg-gray-50">
+                        <img id="previewImg" class="w-full h-auto max-h-[400px] object-contain">
+                        <div id="annotationLayer" class="absolute top-0 left-0 w-full h-full pointer-events-none"></div>
+                        
+                        <!-- 图片工具栏 -->
+                        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 bg-white/90 p-2 rounded-xl shadow-lg">
+                            <div class="image-tool" id="zoomIn" title="放大" class="cn-text">
+                                <i class="fa fa-search-plus"></i>
+                            </div>
+                            <div class="image-tool" id="zoomOut" title="缩小" class="cn-text">
+                                <i class="fa fa-search-minus"></i>
+                            </div>
+                            <div class="image-tool" id="contrastUp" title="增加对比度" class="cn-text">
+                                <i class="fa fa-adjust"></i>
+                            </div>
+                            <div class="image-tool" id="rotate" title="旋转" class="cn-text">
+                                <i class="fa fa-repeat"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 加载中状态 -->
+                <div id="loadingArea" class="hidden text-center py-12">
+                    <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent mb-4"></div>
+                    <p class="text-lg font-medium cn-text">AI正在分析骨折影像...</p>
+                    <p class="text-lg font-medium kr-text hidden">AI가 골절 영상을 분석 중입니다...</p>
+                    <p class="text-neutral mt-2 cn-text">正在检测骨折位置、类型和严重程度</p>
+                    <p class="text-neutral mt-2 kr-text hidden">골절 위치, 유형 및 심각도 검사 중</p>
+                </div>
+            </div>
+
+            <!-- 右侧：分析结果 -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-2 cn-text">
+                    <i class="fa fa-bar-chart text-primary"></i> 分析结果
+                </h3>
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-2 kr-text hidden">
+                    <i class="fa fa-bar-chart text-primary"></i> 분석 결과
+                </h3>
+                
+                <div id="resultEmpty" class="text-center py-12">
+                    <i class="fa fa-file-text-o text-4xl text-gray-300 mb-4"></i>
+                    <p class="text-neutral cn-text">上传影像并点击分析查看结果</p>
+                    <p class="text-neutral kr-text hidden">영상을 업로드하고 분석을 클릭하세요</p>
+                </div>
+                
+                <div id="resultContent" class="hidden space-y-6">
+                    <div class="bg-primary/5 p-4 rounded-xl">
+                        <h4 class="font-medium text-primary mb-2 cn-text">分析状态</h4>
+                        <h4 class="font-medium text-primary mb-2 kr-text hidden">분석 상태</h4>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></span>
+                            <span class="cn-text">分析完成</span>
+                            <span class="kr-text hidden">분석 완료</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-medium mb-2 cn-text">骨折位置</h4>
+                        <h4 class="font-medium mb-2 kr-text hidden">골절 위치</h4>
+                        <p id="fractureLocation" class="p-3 bg-gray-50 rounded-lg cn-text">桡骨远端</p>
+                        <p id="fractureLocationKr" class="p-3 bg-gray-50 rounded-lg kr-text hidden">요골 원위부</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-medium mb-2 cn-text">骨折类型</h4>
+                        <h4 class="font-medium mb-2 kr-text hidden">골절 유형</h4>
+                        <p id="fractureType" class="p-3 bg-gray-50 rounded-lg cn-text">横形骨折</p>
+                        <p id="fractureTypeKr" class="p-3 bg-gray-50 rounded-lg kr-text hidden">횡단 골절</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-medium mb-2 cn-text">严重程度</h4>
+                        <h4 class="font-medium mb-2 kr-text hidden">심각도</h4>
+                        <div class="flex items-center gap-2">
+                            <div class="h-2 flex-1 bg-gray-200 rounded-full overflow-hidden">
+                                <div id="severityBar" class="h-full bg-warning rounded-full" style="width: 65%"></div>
+                            </div>
+                            <span id="severityText" class="font-medium cn-text">中度</span>
+                            <span id="severityTextKr" class="font-medium kr-text hidden">중등도</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-medium mb-2 cn-text">置信度</h4>
+                        <h4 class="font-medium mb-2 kr-text hidden">신뢰도</h4>
+                        <div class="flex items-center gap-2">
+                            <div class="h-2 flex-1 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-primary rounded-full" style="width: 92%"></div>
+                            </div>
+                            <span class="font-medium">92%</span>
+                        </div>
+                    </div>
+                    
+                    <button id="reportBtn" class="w-full btn-secondary flex items-center justify-center gap-2 cn-text">
+                        <i class="fa fa-file-text"></i> 查看完整报告
+                    </button>
+                    <button id="reportBtn" class="w-full btn-secondary flex items-center justify-center gap-2 kr-text hidden">
+                        <i class="fa fa-file-text"></i> 전체 보고서 보기
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 报告与分享区域 -->
+        <section class="bg-white rounded-2xl shadow-lg p-6 mb-12 card-hover">
+            <h3 class="text-xl font-bold mb-6 flex items-center gap-2 cn-text">
+                <i class="fa fa-file-pdf-o text-primary"></i> 诊断报告
+            </h3>
+            <h3 class="text-xl font-bold mb-6 flex items-center gap-2 kr-text hidden">
+                <i class="fa fa-file-pdf-o text-primary"></i> 진단 보고서
+            </h3>
+            
+            <div id="reportArea" class="hidden">
+                <div class="bg-gray-50 p-6 rounded-xl mb-6">
+                    <h4 class="text-lg font-bold mb-4 text-center cn-text">骨折影像分析诊断报告</h4>
+                    <h4 class="text-lg font-bold mb-4 text-center kr-text hidden">골절 영상 분석 진단 보고서</h4>
+                    <div class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-neutral mb-1 cn-text">检查部位</p>
+                                <p class="text-neutral mb-1 kr-text hidden">검사 부위</p>
+                                <p class="font-medium cn-text">上肢 - 前臂</p>
+                                <p class="font-medium kr-text hidden">상지 - 전완</p>
+                            </div>
+                            <div>
+                                <p class="text-neutral mb-1 cn-text">检查类型</p>
+                                <p class="text-neutral mb-1 kr-text hidden">검사 종류</p>
+                                <p class="font-medium cn-text">X光影像</p>
+                                <p class="font-medium kr-text hidden">엑스레이 영상</p>
+                            </div>
+                            <div>
+                                <p class="text-neutral mb-1 cn-text">骨折位置</p>
+                                <p class="text-neutral mb-1 kr-text hidden">골절 위치</p>
+                                <p class="font-medium cn-text">桡骨远端</p>
+                                <p class="font-medium kr-text hidden">요골 원위부</p>
+                            </div>
+                            <div>
+                                <p class="text-neutral mb-1 cn-text">骨折分型</p>
+                                <p class="text-neutral mb-1 kr-text hidden">골절 분류</p>
+                                <p class="font-medium cn-text">AO分型 A型</p>
+                                <p class="font-medium kr-text hidden">AO 분류 A형</p>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <p class="text-neutral mb-1 cn-text">影像表现</p>
+                            <p class="text-neutral mb-1 kr-text hidden">영상 소견</p>
+                            <p class="font-medium cn-text">桡骨远端可见横行骨折线，断端对位对线尚可，未见明显关节面受累，周围软组织略肿胀</p>
+                            <p class="font-medium kr-text hidden">요골 원위부에서 횡단 골절선이 관찰되며, 단단의 정렬은 양호하고 관절면 침범은 없으며 주변 연부 조직은 약간 부어 있습니다.</p>
+                        </div>
+                        
+                        <div>
+                            <p class="text-neutral mb-1 cn-text">诊断意见</p>
+                            <p class="text-neutral mb-1 kr-text hidden">진단 의견</p>
+                            <p class="font-medium text-primary cn-text">桡骨远端闭合性骨折</p>
+                            <p class="font-medium text-primary kr-text hidden">요골 원위부 폐쇄성 골절</p>
+                        </div>
+                        
+                        <div>
+                            <p class="text-neutral mb-1 cn-text">建议</p>
+                            <p class="text-neutral mb-1 kr-text hidden">권고 사항</p>
+                            <p class="font-medium cn-text">1. 建议石膏外固定制动</p>
+                            <p class="font-medium kr-text hidden">1. 석고 고정 권장</p>
+                            <p class="font-medium cn-text">2. 定期复查(1周、2周、4周)</p>
+                            <p class="font-medium kr-text hidden">2. 정기 검사 (1주, 2주, 4주)</p>
+                            <p class="font-medium cn-text">3. 必要时CT进一步检查</p>
+                            <p class="font-medium kr-text hidden">3. 필요시 CT 추가 검사</p>
+                            <p class="font-medium cn-text">4. 专科门诊随诊</p>
+                            <p class="font-medium kr-text hidden">4. 전문 외래 진료</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <button id="downloadBtn" class="btn-primary flex items-center gap-2 cn-text">
+                        <i class="fa fa-download"></i> 下载报告
+                    </button>
+                    <button id="downloadBtn" class="btn-primary flex items-center gap-2 kr-text hidden">
+                        <i class="fa fa-download"></i> 보고서 다운로드
+                    </button>
+                    <button id="shareBtn" class="btn-primary flex items-center gap-2 cn-text">
+                        <i class="fa fa-share-alt"></i> 生成分享链接
+                    </button>
+                    <button id="shareBtn" class="btn-primary flex items-center gap-2 kr-text hidden">
+                        <i class="fa fa-share-alt"></i> 공유 링크 생성
+                    </button>
+                    <button id="printBtn" class="btn-secondary flex items-center gap-2 cn-text">
+                        <i class="fa fa-print"></i> 打印报告
+                    </button>
+                    <button id="printBtn" class="btn-secondary flex items-center gap-2 kr-text hidden">
+                        <i class="fa fa-print"></i> 보고서 인쇄
+                    </button>
+                </div>
+                
+                <!-- 分享链接区域 -->
+                <div id="shareArea" class="hidden mt-6 p-4 bg-primary/5 rounded-xl">
+                    <h4 class="font-medium mb-3 flex items-center gap-2 cn-text">
+                        <i class="fa fa-link text-primary"></i> 分享链接
+                    </h4>
+                    <h4 class="font-medium mb-3 flex items-center gap-2 kr-text hidden">
+                        <i class="fa fa-link text-primary"></i> 공유 링크
+                    </h4>
+                    <div class="flex gap-2">
+                        <input id="shareLink" type="text" class="flex-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" value="https://med-img.example.com/report/8f9d5s2h" readonly>
+                        <button id="copyBtn" class="btn-primary whitespace-nowrap cn-text">
+                            <i class="fa fa-copy mr-1"></i> 复制
+                        </button>
+                        <button id="copyBtn" class="btn-primary whitespace-nowrap kr-text hidden">
+                            <i class="fa fa-copy mr-1"></i> 복사
+                        </button>
+                    </div>
+                    <p class="text-sm text-neutral mt-2 cn-text">链接有效期：30天 | 点击链接可直接查看分析结果</p>
+                    <p class="text-sm text-neutral mt-2 kr-text hidden">링크 유효기간: 30일 | 링크 클릭 시 분석 결과 직접 확인 가능</p>
+                </div>
+            </div>
+            
+            <div id="reportEmpty" class="text-center py-12">
+                <i class="fa fa-file-text-o text-4xl text-gray-300 mb-4"></i>
+                <p class="text-neutral cn-text">完成分析后生成专业诊断报告</p>
+                <p class="text-neutral kr-text hidden">분석 완료 후 전문 진단 보고서가 생성됩니다</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white">
+                            <i class="fa fa-heartbeat"></i>
+                        </div>
+                        <h3 class="font-bold text-lg cn-text">骨折影像分析系统</h3>
+                        <h3 class="font-bold text-lg kr-text hidden">골절 영상 분석 시스템</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4 cn-text">专业的医学影像智能分析平台，为健康保驾护航</p>
+                    <p class="text-gray-400 mb-4 kr-text hidden">전문적인 의료 영상 분석 플랫폼</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-500">
+                <p class="cn-text">© 2025 骨折影像智能分析系统 版权所有 | 医学影像分析仅供参考</p>
+                <p class="kr-text hidden">© 2025 골절 영상 분석 시스템 모든 권리 보유 | 의료 영상 분석은 참고용입니다</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 交互脚本 + 语言切换 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 语言切换功能
+            const langBtn = document.getElementById('langBtn');
+            let isKorean = false;
+
+            langBtn.addEventListener('click', function() {
+                isKorean = !isKorean;
+                const cnTexts = document.querySelectorAll('.cn-text');
+                const krTexts = document.querySelectorAll('.kr-text');
+                
+                if (isKorean) {
+                    langBtn.textContent = '中文';
+                    document.documentElement.lang = 'ko';
+                    cnTexts.forEach(el => el.classList.add('hidden'));
+                    krTexts.forEach(el => el.classList.remove('hidden'));
+                } else {
+                    langBtn.textContent = '한국어';
+                    document.documentElement.lang = 'zh-CN';
+                    cnTexts.forEach(el => el.classList.remove('hidden'));
+                    krTexts.forEach(el => el.classList.add('hidden'));
+                }
+            });
+
+            // 下面是原来的功能代码（不动）
+            const dropArea = document.getElementById('dropArea');
+            const fileInput = document.getElementById('fileInput');
+            const selectBtn = document.getElementById('selectBtn');
+            const previewArea = document.getElementById('previewArea');
+            const previewImg = document.getElementById('previewImg');
+            const resetBtn = document.getElementById('resetBtn');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const loadingArea = document.getElementById('loadingArea');
+            const resultEmpty = document.getElementById('resultEmpty');
+            const resultContent = document.getElementById('resultContent');
+            const reportArea = document.getElementById('reportArea');
+            const reportEmpty = document.getElementById('reportEmpty');
+            const reportBtn = document.getElementById('reportBtn');
+            const shareBtn = document.getElementById('shareBtn');
+            const shareArea = document.getElementById('shareArea');
+            const copyBtn = document.getElementById('copyBtn');
+            const shareLink = document.getElementById('shareLink');
+            
+            selectBtn.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            dropArea.addEventListener('click', function(e) {
+                if (e.target !== selectBtn && !selectBtn.contains(e.target)) {
+                    fileInput.click();
+                }
+            });
+            
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropArea.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, unhighlight, false);
+            });
+            
+            function highlight() {
+                dropArea.classList.add('border-primary', 'upload-shadow');
+            }
+            
+            function unhighlight() {
+                dropArea.classList.remove('border-primary', 'upload-shadow');
+            }
+            
+            dropArea.addEventListener('drop', handleDrop, false);
+            
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                if (files.length) {
+                    handleFiles(files[0]);
+                }
+            }
+            
+            fileInput.addEventListener('change', function() {
+                if (this.files.length) {
+                    handleFiles(this.files[0]);
+                }
+            });
+            
+            function handleFiles(file) {
+                if (!file.type.match('image.*')) {
+                    alert('이미지 파일을 업로드해 주세요');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    previewArea.classList.remove('hidden');
+                    dropArea.classList.add('hidden');
+                }
+                reader.readAsDataURL(file);
+            }
+            
+            resetBtn.addEventListener('click', function() {
+                previewArea.classList.add('hidden');
+                dropArea.classList.remove('hidden');
+                resultContent.classList.add('hidden');
+                resultEmpty.classList.remove('hidden');
+                reportArea.classList.add('hidden');
+                reportEmpty.classList.remove('hidden');
+                shareArea.classList.add('hidden');
+                fileInput.value = '';
+            });
+            
+            analyzeBtn.addEventListener('click', function() {
+                previewArea.classList.add('hidden');
+                loadingArea.classList.remove('hidden');
+                
+                setTimeout(function() {
+                    loadingArea.classList.add('hidden');
+                    previewArea.classList.remove('hidden');
+                    resultEmpty.classList.add('hidden');
+                    resultContent.classList.remove('hidden');
+                    
+                    const annotationLayer = document.getElementById('annotationLayer');
+                    annotationLayer.innerHTML = `
+                        <div class="absolute top-[30%] left-[40%] w-12 h-12 border-2 border-danger rounded-full animate-pulse"></div>
+                        <div class="absolute top-[25%] left-[45%] bg-danger text-white text-xs px-2 py-1 rounded cn-text">骨折区域</div>
+                        <div class="absolute top-[25%] left-[45%] bg-danger text-white text-xs px-2 py-1 rounded kr-text hidden">골절 부위</div>
+                    `;
+                }, 2000);
+            });
+            
+            reportBtn.addEventListener('click', function() {
+                reportEmpty.classList.add('hidden');
+                reportArea.classList.remove('hidden');
+                document.getElementById('reportArea').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            shareBtn.addEventListener('click', function() {
+                shareArea.classList.remove('hidden');
+                const randomId = Math.random().toString(36).substring(2, 10);
+                shareLink.value = `https://med-img.example.com/report/${randomId}`;
+            });
+            
+            copyBtn.addEventListener('click', function() {
+                shareLink.select();
+                document.execCommand('copy');
+                alert(isKorean ? '링크가 복사되었습니다' : '链接已复制');
+            });
+            
+            let scale = 1;
+            let rotate = 0;
+            let contrast = 100;
+            
+            document.getElementById('zoomIn').addEventListener('click', function() {
+                scale += 0.1;
+                previewImg.style.transform = `scale(${scale}) rotate(${rotate}deg)`;
+            });
+            
+            document.getElementById('zoomOut').addEventListener('click', function() {
+                if (scale > 0.5) {
+                    scale -= 0.1;
+                    previewImg.style.transform = `scale(${scale}) rotate(${rotate}deg)`;
+                }
+            });
+            
+            document.getElementById('rotate').addEventListener('click', function() {
+                rotate += 90;
+                previewImg.style.transform = `scale(${scale}) rotate(${rotate}deg)`;
+            });
+            
+            document.getElementById('contrastUp').addEventListener('click', function() {
+                contrast = contrast === 100 ? 150 : 100;
+                previewImg.style.filter = `contrast(${contrast}%)`;
+            });
+        });
+    </script>
+</body>
+</html>
